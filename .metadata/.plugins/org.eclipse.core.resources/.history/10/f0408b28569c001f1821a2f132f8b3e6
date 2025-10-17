@@ -1,0 +1,5 @@
+package com.example.LoginForm1.controller;
+
+public class AuthController {
+
+}

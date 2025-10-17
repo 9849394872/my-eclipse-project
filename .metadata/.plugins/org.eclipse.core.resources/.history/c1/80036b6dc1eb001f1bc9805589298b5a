@@ -1,0 +1,54 @@
+package com.example.EmployeeManagement.Controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.EmployeeManagement.DTO.EmployeeDTO;
+import com.example.EmployeeManagement.DTO.EmployeeSaveDTO;
+import com.example.EmployeeManagement.DTO.EmployeeUpdateDTO;
+import com.example.EmployeeManagement.service.EmployeeService;
+
+@RestController
+@RequestMapping("/api/v1/employee")
+public class EmployeeController
+{
+	@Autowired
+	private EmployeeService employeeService;
+	
+	@PostMapping("/save")
+	public String saveEmployee(@RequestBody EmployeeSaveDTO employeeSaveDTO)
+	{
+		String id=employeeService.saveEmployee(employeeSaveDTO);
+		return id;
+	}
+	
+	@GetMapping("/allEmployees")
+	public List<EmployeeDTO> getAllEmployees()
+	{
+		List<EmployeeDTO> employeesList=employeeService.getAllEmployees();
+		return employeesList;
+	}
+	
+	@PutMapping("/update")
+	public String updateCustomer(@RequestBody EmployeeUpdateDTO employeeUpdateDto)
+	{
+		String id=employeeService.updateEmployee(employeeUpdateDto);
+		return id;
+	}
+	
+	@DeleteMapping("deleteEmplyeeById/{id}")
+	public String deleteEmployee(@PathVariable Long id)
+	{
+		boolean b=employeeService.deleteEmplyeeById(Integer.valueOf(id)));
+		return "deleted";
+	}
+}

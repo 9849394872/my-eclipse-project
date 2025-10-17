@@ -1,0 +1,63 @@
+package com.example.EmployeeManagement.serviceimpl;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+import com.example.EmployeeManagement.DTO.EmployeeSaveDTO;
+import com.example.EmployeeManagement.DTO.EmployeeUpdateDTO;
+import com.example.EmployeeManagement.entity.Employee;
+import com.example.EmployeeManagement.repository.EmployeeRepository;
+import com.example.EmployeeManagement.service.EmployeeService;
+
+public class EmployeeServiceImpl implements EmployeeService
+{
+	
+	@Autowired
+	private EmployeeRepository employeeRepository;
+	
+	
+	public String saveEmployee(EmployeeSaveDTO employeeSaveDTO)
+	{
+		Employee employee=new Employee();
+		
+		employee.setPhone(employeeSaveDTO.g);
+		employee.setAddress(employeeSaveDTO.getAddress());
+		Employee savedEmployee=employeeRepository.save(employee);
+		return savedEmployee.getId();
+	}
+	public List<EmployeeDTO> getAllEmployees()
+	{
+			List<Employee> employeesList=employeeRepository.findAll();
+			List<EmployeeDTO> employeeListDTO=new ArrayList();
+			for(int i=0;i<employeesList.length;i++)
+			{
+					EmployeeDTO employeeDto=new EmployeeDTO();
+					employeeDto.setId(employeesList[i].getId());
+					employeeDto.setName(employeesList[i].getName());
+					employeeDto.setAddress(employeesList[i].getAddress());
+					employeeListDTO.add(employeeDto);
+			}
+			
+		return employeeListDTO;
+	}
+	public String updateEmployee(EmployeeUpdateDTO employeeUpdateDto)
+	{
+		Employee employee=employeeRepository.findById(employeeUpdateDto.getId());
+		
+		employee.setName(employeeUpdateDto.getName());
+		employee.setPhone(employeeUpdateDto.getPhone());
+		employee.setAddress(employeeUpdateDto.getAddress());
+		
+		Employee employeeData=employeeRepository.save(employee);
+		return employeeData.getId();
+	}
+	public String deleteEmplyeeById(int id)
+	{
+		boolean result=employeeRepository.deleteEmplyeeById(id);
+		if(result)
+		{
+			return "Deleted";
+		}
+	
+	}
+	
+}

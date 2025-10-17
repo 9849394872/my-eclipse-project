@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="MavenProjectImportWizardPage">
+		<list key="rootDirectory">
+			<item value="E:\Login-RegisterFlow-Spring-Boot-Angular-main"/>
+			<item value="E:\EmployeeManagement"/>
+			<item value="C:\Users\mahes\Downloads\SchoolManagementApplication"/>
+			<item value="C:\Users\mahes\Downloads\hello"/>
+			<item value="C:\Users\mahes\Downloads\Spring-boot-MYSQL-Rest-API-CRUD-main"/>
+			<item value="C:\Users\mahes\Downloads\springboot-angular-login-backend"/>
+			<item value="C:\Users\mahes\Downloads\LoginForm1"/>
+			<item value="C:\Users\mahes\Downloads\LoginForm"/>
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+	<section name="org.eclipse.m2e.core.pom.overview">
+	</section>
+	<section name="org.eclipse.m2e.core.pom.dependencies">
+	</section>
+</section>

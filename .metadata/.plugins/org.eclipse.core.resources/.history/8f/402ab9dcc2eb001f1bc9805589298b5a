@@ -1,0 +1,5 @@
+spring.application.name=EmployeeManagement
+#Initial configure the port Number
+server.port=8084
+
+

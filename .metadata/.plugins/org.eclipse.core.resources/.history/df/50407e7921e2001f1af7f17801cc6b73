@@ -1,0 +1,6 @@
+package com.example.CustomerManagementApplication.CustomerRepo;
+
+@EnableJpaRepositories
+@Repository
+public interface CustomerRepo extends JpaRepository<Customer,Integer> {
+}

@@ -1,0 +1,9 @@
+package com.example.SchoolManagementApplication.Services;
+
+
+public interface UserService {
+ User findByUsername(String username);
+
+ User save(UserDto userDto);
+
+}

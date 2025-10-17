@@ -1,0 +1,9 @@
+package com.example.EmployeeManagement.service;
+
+public interface EmployeeService
+{
+	String saveEmployee(EmployeeSaveDTO emplyeeSaveDto);
+	List<Employee> getAllEmployees();
+	String updateEmployee(EmployeeUpdateDTO employeeUpdateDto);
+	boolean deleteEmployee(int id);
+}

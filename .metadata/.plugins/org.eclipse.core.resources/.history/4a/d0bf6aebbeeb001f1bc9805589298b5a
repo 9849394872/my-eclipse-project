@@ -1,0 +1,15 @@
+package com.example.EmployeeManagement.service;
+
+import java.util.List;
+
+import com.example.EmployeeManagement.DTO.EmployeeDTO;
+import com.example.EmployeeManagement.DTO.EmployeeSaveDTO;
+import com.example.EmployeeManagement.DTO.EmployeeUpdateDTO;
+
+public interface EmployeeService
+{
+	String saveEmployee(EmployeeSaveDTO emplyeeSaveDto);
+	List<EmployeeDTO> getAllEmployees();
+	String updateEmployee(EmployeeUpdateDTO employeeUpdateDto);
+	boolean deleteEmplyeeById(int id);
+}

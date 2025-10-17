@@ -1,0 +1,11 @@
+package com.example.EmployeeManagement.DTO;
+
+@Setter
+@Getter
+public class EmployeeUpdateDTO
+{
+	private Long id;
+	pivate String name;
+	private String phone;
+	private String address;
+}

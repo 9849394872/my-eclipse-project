@@ -1,0 +1,5 @@
+package com.example.SchoolManagementApplication.repositories;
+
+public class UserRepository {
+
+}

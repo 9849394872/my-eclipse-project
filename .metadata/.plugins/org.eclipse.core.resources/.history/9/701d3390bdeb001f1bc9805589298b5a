@@ -1,0 +1,13 @@
+package com.example.EmployeeManagement.entity;
+
+@Entity
+@Tale(name="employee")
+@Getter
+@Setter
+public class Employee
+{
+	private Long id;
+	private String name;
+	private String phone;
+	private String address;
+}

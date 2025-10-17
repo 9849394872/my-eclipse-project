@@ -1,0 +1,13 @@
+package com.example.SchoolManagementApplication.repositories;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.Springboot.UserAuth.Entity.User;
+import com.Springboot.UserAuth.dto.UserDto;
+
+public interface UserRepository extends JpaRepository<User, Long> {
+
+ User findByUsername(String username);
+
+ User save(UserDto userDto);
+}

@@ -1,0 +1,20 @@
+package com.example.CustomerManagementApplication.CustomerController;
+
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@CrossOrigin
+@RequestMapping
+public class CustomerController {
+
+}
+//@RestController--an annotation used to mark a class as a RESTful web service controller
+//indicating that all methods within that class will return data directly to the client 
+//in the response body,typically formatted as JSON or XML,instead of rendering a view:
+//essentially,it simplifies the creation of REST APIs by combining the functionalities
+//of @controller and @responsebody annotations.
+
+//@crossorigin--annotation enables Cross-Origin Resource sharing(CORS) for a speicific controller
+//method or class,allowing web applications from different domains to access your API endpoints

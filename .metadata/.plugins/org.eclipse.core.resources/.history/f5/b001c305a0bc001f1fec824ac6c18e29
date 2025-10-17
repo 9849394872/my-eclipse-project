@@ -1,0 +1,5 @@
+package com.example.SchoolManagementApplication.Controller;
+
+public class UserController {
+
+}

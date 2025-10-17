@@ -1,0 +1,19 @@
+spring.application.name=EmployeeManagement
+#Initial configure the port Number
+server.port=8084
+
+#modifying the exisisting schema without deleting data
+spring.jpa.hibernate.ddl-auto=update
+#to connect with database
+spring.dataSource.driver-class-name=com.mysql.cj.jdbc.Driver
+spring.dataSouce.url=jdbc:mysql://localhost:3306/gmsschool?createDatabaseIfNotExist=true
+spring.dataSource.username=root
+spring.dataSource.password=root
+
+#generate SQL Statements it is compatible with MYSQL
+spring.jpa.database-platform=org.hibernate.dialect.MySQL8Dialect
+#Auto generates database tables from entities
+spring.jpa.database-platform=org.hibernate.dialect.MySQL8Dialect
+#Log SQL Quieres in console
+spring.jpa.show-sql=true
+

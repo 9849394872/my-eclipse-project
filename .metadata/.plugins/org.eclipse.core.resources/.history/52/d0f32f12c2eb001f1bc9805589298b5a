@@ -1,0 +1,5 @@
+spring.application.name=EmployeeManagement
+
+server.port=8084
+
+

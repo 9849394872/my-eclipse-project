@@ -1,0 +1,80 @@
+//package com.example.CustomerManagementApplication.CustomerController;
+//
+//import org.springframework.web.bind.annotation.CrossOrigin;
+//import org.springframework.web.bind.annotation.RequestMapping;
+//import org.springframework.web.bind.annotation.RestController;
+//
+//@RestController
+//@CrossOrigin
+//@RequestMapping("api/v1/customer")
+//public class CustomerController {
+//
+//	
+//}
+////@RestController--an annotation used to mark a class as a RESTful web service controller
+////indicating that all methods within that class will return data directly to the client 
+////in the response body,typically formatted as JSON or XML,instead of rendering a view:
+////essentially,it simplifies the creation of REST APIs by combining the functionalities
+////of @controller and @responsebody annotations.
+//
+////@crossorigin--annotation enables Cross-Origin Resource sharing(CORS) for a speicific controller
+////method or class,allowing web applications from different domains to access your API endpoints
+//
+////@RequestMapping--used to map requests to controller methods.
+//
+////@PostMapping:  annotation which used to create new record.
+////@GetMapping:   annotation which used to reads a record.
+////@RequestMapping: annotation which used to search the record.
+////@PutMapping:   annotation which used to update the existing record.
+////@DeleteMapping:  annotation which used to delete the record.
+
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import com.example.CustomerManagementApplication.DTO.CustomerDto;
+import com.example.CustomerManagementApplication.DTO.CustomerSaveDto;
+import com.example.CustomerManagementApplication.DTO.CustomerUpdateDto;
+import com.example.CustomerManagementApplication.Service.CustomerService;
+
+import java.util.List;
+
+@RestController
+@CrossOrigin
+@RequestMapping("api/v1/customer")
+public class CustomerController
+{
+    @Autowired
+    private CustomerService customerService;
+
+    @PostMapping(path = "/save")
+
+    public String saveCustomer(@RequestBody CustomerSaveDto customerSaveDTO)
+    {
+        String id = customerService.addCustomer(customerSaveDTO);
+        return id;
+    }
+
+    @GetMapping(path = "/getAllCustomer")
+    public List<CustomerDto> getAllCustomer()
+    {
+       List<CustomerDto>allCustomers = customerService.getAllCustomer();
+       return allCustomers;
+    }
+
+    @PutMapping(path = "/update")
+
+    public String updateCustomer(@RequestBody CustomerUpdateDto customerUpdateDTO)
+    {
+        String id = customerService.updateCustomers(customerUpdateDTO);
+        return id;
+    }
+
+    @DeleteMapping(path = "/deletecustomer/{id}")
+    public String deleteCustomer(@PathVariable(value = "id") int id)
+    {
+        boolean deletecustomer = customerService.deleteCustomer(id);
+        return "deleted";
+    }
+
+}

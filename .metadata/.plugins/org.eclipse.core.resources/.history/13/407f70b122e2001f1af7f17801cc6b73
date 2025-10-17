@@ -1,0 +1,11 @@
+package com.example.CustomerManagementApplication.Service;
+
+import java.util.List;
+public interface CustomerService {
+	
+	    String addCustomer(CustomerSaveDto customerSaveDTO);
+	    List<CustomerDto> getAllCustomer();
+	    String updateCustomers(CustomerUpdateDto customerUpdateDTO);
+	    boolean deleteCustomer(int id);
+	
+}
